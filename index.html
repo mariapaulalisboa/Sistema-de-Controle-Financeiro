@@ -42,6 +42,19 @@
             Metas
         </button>
         </nav>
+
+        <div class="sidebar-backup">
+        <div class="nav-section-label">Backup</div>
+        <button type="button" class="nav-item" id="exportBtn">
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>
+            Exportar dados
+        </button>
+        <button type="button" class="nav-item" id="importBtn">
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></svg></span>
+            Importar dados
+        </button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
     </aside>
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -82,7 +95,7 @@
         <!-- MOVIMENTAÇÕES -->
         <section id="tab-transactions" class="tab-panel">
         <div class="card block">
-            <h3>Nova movimentação</h3>
+            <h3 id="txFormTitle">Nova movimentação</h3>
             <form class="entry-form" id="txForm">
             <div class="full type-toggle">
                 <button type="button" class="active" data-type="despesa">Despesa</button>
@@ -104,8 +117,9 @@
                 <label for="txCategory">Categoria</label>
                 <select id="txCategory"></select>
             </div>
-            <div class="full">
-                <button type="submit" class="submit-btn">Adicionar movimentação</button>
+            <div class="full form-actions">
+                <button type="submit" class="submit-btn" id="txSubmit">Adicionar movimentação</button>
+                <button type="button" class="cancel-btn" id="txCancel" hidden>Cancelar edição</button>
             </div>
             </form>
         </div>
