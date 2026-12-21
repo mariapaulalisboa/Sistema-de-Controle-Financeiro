@@ -47,6 +47,13 @@
     transform: translateX(0);
     z-index: 40;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar-backup {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
   }
   .sidebar-brand {
     display: flex;
@@ -236,6 +243,7 @@
   .trend-bar { width: 55%; min-height: 3px; border-radius: 4px 4px 0 0; }
   .trend-bar.pos { background: var(--green); }
   .trend-bar.neg { background: var(--red); }
+  .trend-bar.zero { background: var(--border); }
   .trend-month { font-size: 0.66rem; color: var(--text-faint); }
 
   .block { margin-bottom: 14px; }
@@ -285,6 +293,18 @@
     border-radius: 10px;
   }
   .submit-btn:hover { opacity: 0.9; }
+  .form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cancel-btn {
+    font-size: 0.88rem;
+    padding: 11px 18px;
+    background: none;
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    border-radius: 10px;
+  }
+  .cancel-btn:hover { color: var(--text); background: var(--card-bg-soft); }
+  .cancel-btn[hidden] { display: none; }
 
   .tx-row {
     display: grid;
@@ -297,7 +317,20 @@
   }
   .tx-row:last-child { border-bottom: none; }
   .tx-date { color: var(--text-faint); font-size: 0.75rem; }
-  .tx-desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tx-row.editing {
+    background: var(--blue-bg);
+    border-radius: 10px;
+    margin: 0 -10px;
+    padding: 11px 10px;
+  }
+  .tx-main { min-width: 0; }
+  .tx-desc { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tx-actions { display: flex; align-items: center; }
+  .tx-edit {
+    background: none; border: none; color: var(--text-faint);
+    cursor: pointer; font-size: 0.95rem; padding: 2px 6px;
+  }
+  .tx-edit:hover { color: var(--blue); }
   .tx-cat { color: var(--text-faint); font-size: 0.7rem; display: block; margin-top: 2px; }
   .tx-amount { font-weight: 700; white-space: nowrap; }
   .tx-amount.green { color: var(--green); }
